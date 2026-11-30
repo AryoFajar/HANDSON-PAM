@@ -1,4 +1,4 @@
-import java.util.Properties
+        import java.util.Properties
 
 // Hands-on 1: Resource & Packaging
 // Tugas: Baca file app.properties yang ada di src/main/resources melalui
