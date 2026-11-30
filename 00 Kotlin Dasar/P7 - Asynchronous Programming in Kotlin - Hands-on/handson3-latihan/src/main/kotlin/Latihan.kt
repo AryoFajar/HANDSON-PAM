@@ -1,32 +1,33 @@
 import kotlinx.coroutines.*
 
-class DownloadManager(private val scope: CoroutineScope) {
+// Hands-on 2: launch vs async
+// Tugas: Ada 2 tugas simulasi — mencatat log (tidak perlu hasil) dan
+// menghitung total harga belanja (perlu hasil untuk ditampilkan).
+// Gunakan coroutine builder yang TEPAT untuk masing-masing:
+// - launch  -> fire-and-forget, cocok untuk tugas yang tidak butuh nilai balik.
+// - async   -> mengembalikan Deferred<T>, cocok kalau hasilnya dibutuhkan.
 
-    fun downloadFile(name: String, durationMs: Long): Job {
-       val job = scope.launch {
-            delay(durationMs)
-            println("$name selesai di-download")
-        }
-        return job
-    }
+suspend fun writeAccessLog(message: String) {
+    delay(500)
+    println("[LOG] $message")
+}
+
+suspend fun calculateTotalPrice(prices: List<Int>): Int {
+    delay(700)
+    return prices.sum()
 }
 
 fun main() = runBlocking {
-    val parentJob = Job()
+    val prices = listOf(15000, 25000, 10000)
 
-    val scope = CoroutineScope(parentJob)
+    // TODO 1: Jalankan writeAccessLog("Checkout dimulai") dengan launch
+    //         (kita tidak butuh return value-nya).
 
-    val manager = DownloadManager(scope)
+    // TODO 2: Jalankan calculateTotalPrice(prices) dengan async, simpan
+    //         Deferred<Int>-nya ke sebuah variabel.
 
-    manager.downloadFile("foto.jpg", 1000)
-    manager.downloadFile("video.mp4", 3000)
-    manager.downloadFile("dokumen.pdf", 1500)
+    // TODO 3: Ambil hasil total dari Deferred tersebut dengan await(),
+    //         lalu cetak "Total belanja: Rp<total>".
 
-    delay(1200) // Beri waktu foto.jpg dan dokumen.pdf selesai
-
-    println("Membatalkan sisa download...")
-    parentJob.cancel()
-
-    delay(2000) // Tunggu untuk membuktikan video.mp4 memang tidak selesai
-    println("Selesai.")
+    // Kode kamu di sini...
 }
