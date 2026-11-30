@@ -1,13 +1,22 @@
+/ Hands-on 2: Grouping & Aggregation
+// Tugas: Dari daftar transaksi, hitung total nominal per kategori.
+// Konsep: groupBy, sumOf, associateBy, Map
+
 data class Transaksi(val id: String, val kategori: String, val nominal: Int)
 
 fun totalPerKategori(transaksi: List<Transaksi>): Map<String, Int> {
-    return transaksi
-        .groupBy { it.kategori }
-        .mapValues { (_, daftar) -> daftar.sumOf { it.nominal } }
+    // TODO 1: Kelompokkan (groupBy) transaksi berdasarkan kategori
+    // TODO 2: Untuk setiap grup, jumlahkan (sumOf) nominal-nya
+    // Hasil akhir: Map<kategori, totalNominal>
+
+    return emptyMap()
 }
 
 fun transaksiById(transaksi: List<Transaksi>): Map<String, Transaksi> {
-     return transaksi.associateBy { it.id }
+    // TODO 3: Buat Map dari List, dengan `id` transaksi sebagai key,
+    //         menggunakan associateBy (agar bisa lookup transaksi via ID)
+
+    return emptyMap()
 }
 
 fun main() {
@@ -20,7 +29,9 @@ fun main() {
     )
 
     println("Total per kategori: ${totalPerKategori(transaksi)}")
+    // Expected: {Makanan=85000, Transportasi=35000, Hiburan=100000}
 
     val byId = transaksiById(transaksi)
     println("Cari TRX03: ${byId["TRX03"]}")
+    // Expected: Transaksi(id=TRX03, kategori=Makanan, nominal=35000)
 }
